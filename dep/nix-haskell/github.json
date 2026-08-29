@@ -1,0 +1,9 @@
+{
+  "owner": "reflex-frp",
+  "repo": "nix-haskell",
+  "branch": "main",
+  "fetchSubmodules": true,
+  "private": false,
+  "rev": "38ce0579b40dac57adeb7d46462e6ab6a0b10da5",
+  "sha256": "0c8d6sfnhzyf8bakfpgrajkhbybgk7hxj371329f2dz0wc89v31a"
+}
