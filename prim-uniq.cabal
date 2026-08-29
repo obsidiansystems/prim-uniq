@@ -36,5 +36,7 @@ Library
                         Unsafe.Unique.Prim
                         Unsafe.Unique.Tag
   build-depends:        base >= 3 && <5,
-                        dependent-sum >= 0.7 && < 0.8,
+                        dependent-sum >= 0.7 && < 0.9,
+                        -- Direct dependency so that MIN_VERSION_some is defined.
+                        some >= 1.0 && < 1.2,
                         primitive

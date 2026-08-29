@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE GADTs, FlexibleInstances #-}
 module Unsafe.Unique.Tag
     ( Tag
@@ -7,6 +8,10 @@ module Unsafe.Unique.Tag
 
 import Data.GADT.Compare
 import Data.GADT.Show
+#if MIN_VERSION_some(1,1,0)
+import Data.EqP (EqP (eqp))
+import Data.OrdP (OrdP (comparep))
+#endif
 import Unsafe.Unique.Prim
 import Unsafe.Coerce
 import Control.Monad.Primitive
@@ -31,6 +36,12 @@ import Data.Type.Equality ((:~:)(..))
 newtype Tag s a = Tag (Uniq s) deriving (Eq, Ord)
 instance Show (Tag RealWorld a) where showsPrec p (Tag u) = showsPrec p u
 instance GShow (Tag RealWorld)  where gshowsPrec = showsPrec
+#if MIN_VERSION_some(1,1,0)
+instance EqP (Tag s) where
+    eqp (Tag a) (Tag b) = a == b
+instance OrdP (Tag s) where
+    comparep (Tag a) (Tag b) = compare a b
+#endif
 instance GEq (Tag s) where
     geq (Tag a) (Tag b)
         | a == b    = Just (unsafeCoerce Refl)
