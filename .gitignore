@@ -24,3 +24,6 @@ dist
 *.chs.h
 
 
+dist-newstyle
+result
+result-*
